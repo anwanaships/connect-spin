@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Spin — Connect Four with a rotating board</title>
+    <meta name="description" content="Connect Four variant where the board rotates 90° at random intervals. Gravity reapplies. Plan your moves around the chaos.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <h1 class="header__title">Connect Spin</h1>
+            <p class="header__sub">Connect Four. The board rotates every 25–60s. Gravity reapplies.</p>
+        </header>
+
+        <section class="status">
+            <div class="status__turn" id="turnIndicator">
+                <span class="dot dot--red" id="turnDot"></span>
+                <span id="turnText">Red's turn</span>
+            </div>
+            <div class="status__timer">
+                Rotation in
+                <span id="rotationCountdown" class="status__count">—</span>s
+            </div>
+            <button class="btn" id="newGameBtn">New game</button>
+        </section>
+
+        <section class="board-wrap">
+            <div class="board" id="board"></div>
+        </section>
+
+        <section class="overlay" id="winOverlay" hidden>
+            <div class="overlay__card">
+                <h2 id="winTitle">Red wins</h2>
+                <p id="winSub">Connected four after <span id="winRotations">0</span> rotations.</p>
+                <button class="btn btn--primary" id="playAgainBtn">Play again</button>
+            </div>
+        </section>
+
+        <section class="rules">
+            <h3>How it plays</h3>
+            <ol>
+                <li>Click a column to drop your piece (red goes first).</li>
+                <li>Get <strong>four in a row</strong> — horizontal, vertical, or diagonal — to win.</li>
+                <li>Every <strong>25–60 seconds</strong> the board rotates 90°. Gravity reapplies — pieces fall to the new bottom.</li>
+                <li>Rotation can create or destroy four-in-a-rows. If a rotation creates four-in-a-rows for both colors, it's a draw.</li>
+            </ol>
+        </section>
+
+        <footer class="footer">
+            <p>
+                <a href="https://github.com/anwanaships/connect-spin" target="_blank" rel="noopener">source</a>
+                · built by hand
+            </p>
+        </footer>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
